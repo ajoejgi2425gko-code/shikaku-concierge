@@ -1,2 +1,22 @@
-{"name":"資格試験コンシェルジュ｜ことパパのAIコンシェルジュ","short_name":"資格試験コンシェルジュ","description":"資格試験の合格に向けた学習計画をAIと一緒に作るツール","start_url":"./","scope":"./","display":"standalone","background_color":"#ffffff","theme_color":"#172e50","icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
-
+{
+  "name": "資格試験コンシェルジュ｜ことパパのAIコンシェルジュ",
+  "short_name": "資格試験コンシェルジュ",
+  "description": "資格試験の合格に向けた学習計画をAIと一緒に作るツール",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#305e48",
+  "icons": [
+    {
+      "src": "./kotora-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./kotora-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

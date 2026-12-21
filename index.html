@@ -1,29 +1,44 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#172e50"><meta name="description" content="資格試験の合格に向けた学習計画をAIと一緒に作る無料コンシェルジュ"><link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg"><title>資格試験コンシェルジュ｜ことパパのAIコンシェルジュ</title><style>*{box-sizing:border-box}
-:root{--navy:#162d50;--line:#acb7c6;color:var(--navy);font:16px/1.55 system-ui,"Noto Sans CJK JP",sans-serif;background:#f3f2ef}
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#305e48"><meta name="description" content="資格試験の合格に向けた学習計画をAIと一緒に作る無料コンシェルジュ"><link rel="manifest" href="./manifest.json"><link rel="icon" href="./kotora-192.png"><link rel="apple-touch-icon" href="./kotora-192.png"><title>資格試験コンシェルジュ｜ことパパのAIコンシェルジュ</title><style>*{box-sizing:border-box}
+:root{--pine:#305e48;--line:#cad9cd;color:var(--pine);font:16px/1.55 system-ui,"Noto Sans CJK JP",sans-serif;background:#f3f5ef}
 body{margin:0}
-main{max-width:504px;margin:auto;background:white;padding:22px clamp(19px,5vw,34px) 16px;box-shadow:0 8px 36px #172e5010}
+main{max-width:530px;margin:auto;background:white;padding:16px 16px 22px;box-shadow:0 8px 36px #305e4810}
 header,.progress,#tabs,.stepper,.ai{display:flex;align-items:center}
 header{gap:10px}
 h1,h2{margin:0;font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif}
 h1{font-size:clamp(15px,4.6vw,21px);letter-spacing:.02em}
-button,input,textarea,select{font:inherit;color:inherit;background:white;border:1px solid #8794a9;border-radius:10px;min-height:46px;padding:9px 12px;width:100%;min-width:0}
+button,input,textarea,select{font:inherit;color:inherit;background:white;border:1px solid #a7bbaa;border-radius:10px;min-height:46px;padding:9px 12px;width:100%;min-width:0}
 button,select,summary{cursor:pointer}
 button{font-weight:600;touch-action:manipulation}
 button:active{filter:brightness(.9)}
 #help{margin-left:auto;border:1.8px solid;width:27px;min-height:27px;padding:0;border-radius:50%;line-height:1}
-.progress{gap:14px;margin:18px 0 25px;font-size:14px}
-.progress div,.progress i{height:9px;border-radius:20px;background:#e8e9eb;display:block}
+.progress{gap:14px;margin:10px 2px 14px;font-size:14px}
+.progress div,.progress i{height:7px;border-radius:20px;background:#e9eee8;display:block}
 .progress div{flex:1}
-.progress i{background:#445777;transition:width .3s}
-.hero{background:url(guide.png) no-repeat;background-size:100% auto;aspect-ratio:3;margin:0 -5% 12px}
-.hero h2{padding-left:5%;font-size:clamp(23px,7vw,34px);line-height:1.32;outline:none;letter-spacing:.03em;transform:translateY(-8px)}
+.progress i{background:#70977b;transition:width .3s}
+
+#about{padding:0;border:none;width:38px;min-height:38px}
+#about img,#profile img{display:block;width:38px;border-radius:50%}
+#profile{text-align:center}#profile img{width:110px;margin:0 auto 10px}
+nav{display:flex;gap:4px;border-bottom:1px solid #cad9cd;padding:10px 0;margin-bottom:10px}
+nav button{padding:5px 1px;font-size:14px;min-height:40px;border:none}
+nav [aria-current=step]{background:var(--pine);color:white}
+.hero{background:url(./study.png) no-repeat;background-size:100% 300%;aspect-ratio:3;margin:0 -6px;display:flex;align-items:center;border-radius:14px}
+.speech{position:relative;width:54%;margin:5px 0 5px 3%;padding:6px 9px 9px;background:#fffdf4;border:1px solid #e5cf95;border-radius:15px}
+.speech:after{content:'';position:absolute;right:-6px;top:48%;width:9px;height:9px;transform:rotate(45deg);background:#fffdf4;border:solid #e5cf95;border-width:1px 1px 0 0}
+#meet{font-size:12px;background:#ffdf81;color:#564117;border:0;border-radius:12px;padding:1px 9px;min-height:22px;width:auto}
+.hero h2{font:700 clamp(13px,3.8vw,18px)/1.45 system-ui,sans-serif;margin-top:3px;outline:none;text-wrap:balance;color:#203f34}
+#remaining:not(:empty){margin:8px 0;padding:8px 12px;border-radius:10px;background:#edf4eb;font-size:14px;font-weight:650}
+#remaining.warn{background:#fff2d6;color:#804700}
+.ai button{background:#edf4eb}
+details{border-color:#cad9cd}
+@media(max-width:360px){header{gap:6px}main{padding-inline:12px}.speech{padding:4px 6px}}
 label{display:block;font-weight:650;margin:14px 0 6px}
 small{font-size:12px;background:#f5efe5;padding:2px 9px;border-radius:12px;margin-left:6px}
-#tabs,.stepper{border:1px solid #8794a9;border-radius:10px;overflow:hidden}
+#tabs,.stepper{border:1px solid #a7bbaa;border-radius:10px;overflow:hidden}
 #tabs button,.stepper>*{border:none;padding:0;border-radius:0}
 #tabs button{font-size:clamp(12px,3.65vw,16px)}
 #tabs button+button{border-left:1px solid #dee2ea}
-[aria-pressed=true],.main{background:var(--navy);color:white}
+[aria-pressed=true],.main{background:var(--pine);color:white}
 details{border-bottom:1px solid #e4e7ee}
 details:first-of-type{margin-top:12px}
 summary{padding:12px 0;font-size:14px;font-weight:600;list-style:none}
@@ -33,10 +48,10 @@ details[open] summary:after{content:'−'}
 details[open]{padding-bottom:14px}
 textarea{min-height:85px;resize:vertical}
 .check{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:500}
-.check input{width:20px;min-height:20px;accent-color:var(--navy)}
+.check input{width:20px;min-height:20px;accent-color:var(--pine)}
 .main{font-size:19px;min-height:55px;margin:20px 0 6px;border:none;border-radius:13px}
 aside,footer{text-align:center;font-size:13px}
-footer{margin-top:26px;color:#58677b;border-top:1px solid #eee;padding-top:12px;font-size:12px}
+footer{margin-top:26px;color:#506758;border-top:1px solid #eee;padding-top:12px;font-size:12px}
 .link,a{color:inherit;text-decoration:underline;text-underline-offset:4px}
 .link{border:none;background:transparent}
 footer .link{width:auto;margin-right:12px}
@@ -60,12 +75,15 @@ dialog::backdrop{background:#12254066}
 .date.empty:not(:focus-within) span{display:block}
 .date.empty:not(:focus-within) input{color:transparent}
 </style></head><body><main>
-<header><svg width="33" height="30" viewBox="0 0 36 30" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="M18 8Q12 2 2 5V25Q11 22 18 28Q25 22 34 25V5Q24 2 18 8V28"/></svg><h1>資格試験コンシェルジュ</h1><button id="help" aria-label="使い方">?</button></header>
-<dialog><h2>使い方</h2>試験名と勉強時間を入力すると、学習計画を相談するための文章ができます。コピーして、お好きなAIに貼り付けてください。<p>入力内容はこのブラウザに自動保存します。共有端末では使用後にリセットしてください。AIには自動送信しません。</p><a href="https://syumiwa.com/%e8%b3%87%e6%a0%bc%e8%a9%a6%e9%a8%93%e3%82%b3%e3%83%b3%e3%82%b7%e3%82%a7%e3%83%ab%e3%82%b8%e3%83%a5%e3%81%ae%e4%bd%bf%e3%81%84%e6%96%b9%ef%bd%9c%e7%84%a1%e6%96%99%e3%81%a7ai%e5%ad%a6%e7%bf%92%e8%a8%88/" target="_blank" rel="noopener">ブログで実践例を見る ↗</a><button class="main" onclick="this.closest('dialog').close()">閉じる</button></dialog>
+<header><button id="about" aria-label="ことらのプロフィール"><img src="./kotora-192.png" alt=""></button><h1>資格試験コンシェルジュ</h1><button id="help" aria-label="使い方">?</button></header>
+<dialog id="helpDialog"><h2>使い方</h2>試験名と勉強時間を入力すると、学習計画を相談するための文章ができます。コピーして、お好きなAIに貼り付けてください。<p>入力内容はこのブラウザに自動保存します。共有端末では使用後にリセットしてください。AIには自動送信しません。</p><a href="https://syumiwa.com/%e8%b3%87%e6%a0%bc%e8%a9%a6%e9%a8%93%e3%82%b3%e3%83%b3%e3%82%b7%e3%82%a7%e3%83%ab%e3%82%b8%e3%83%a5%e3%81%ae%e4%bd%bf%e3%81%84%e6%96%b9%ef%bd%9c%e7%84%a1%e6%96%99%e3%81%a7ai%e5%ad%a6%e7%bf%92%e8%a8%88/" target="_blank" rel="noopener">ブログで実践例を見る ↗</a><button class="main" onclick="this.closest('dialog').close()">閉じる</button></dialog>
+<dialog id="profile"><img src="./kotora-192.png" alt=""><h2>カワウソのことら</h2><b>ことパパの見習いコンシェルジュ</b><p>旅行と読書が大好き。黄色い帽子が目印だよ。忙しい日も続けられる勉強のペースを、一緒に見つけよう！</p><button class="main" onclick="this.closest('dialog').close()">閉じる</button></dialog>
+<nav aria-label="学習計画の手順"><button>試験と教材</button><button>勉強時間</button><button>相談文</button></nav>
+<div class="hero"><div class="speech"><button id="meet">ことら</button><h2 tabindex="-1"></h2></div></div>
 <div class="progress"><div><i></i></div><b id="count">1 / 3</b></div>
-<div class="hero"><h2 tabindex="-1"></h2></div>
+
 <form id="planner">
-<section><div class="field"><label for="exam">資格・試験名 *</label><input id="exam" placeholder="例：宅地建物取引士、簿記2級" required></div><div class="field"><label for="date">試験日 <small>任意</small></label><div class="date"><input id="date" type="date"><span>日付を選ぶ</span></div></div>
+<section><div class="field"><label for="exam">資格・試験名 *</label><input id="exam" placeholder="例：宅地建物取引士、簿記2級" required></div><div class="field"><label for="date">試験日 <small>任意</small></label><div class="date"><input id="date" type="date"><span>日付を選ぶ</span></div><div id="remaining" role="status"></div></div>
 <div hidden><div class="field"><label for="status">受験状況</label><select id="status"><option>初めて受験する</option><option>再受験する</option><option>受験するか検討中</option><option>試験日・受験時期は未定</option></select></div></div><label>受験状況</label><div id="tabs" role="group" aria-label="受験状況"></div>
 <details><summary>試験方式・目標・学習状況</summary><div class="field"><label for="format">試験方式</label><select id="format"><option>わからない・確認してほしい</option><option>会場で筆記試験</option><option>CBT・パソコン受験</option><option>オンライン試験</option><option>実技・面接などを含む</option><option>その他・複合形式</option></select></div><div class="field"><label for="goal">目標</label><select id="goal"><option>まずは合格したい</option><option>余裕を持って合格したい</option><option>高得点・上位を目指したい</option><option>基礎をしっかり身につけたい</option></select></div><div class="field"><label for="level">現在の学習状況</label><select id="level"><option>これから勉強を始める</option><option>少し勉強を始めた</option><option>一通り学習した</option><option>問題演習・過去問に取り組んでいる</option><option>以前受験したことがある</option></select></div><div class="field full"><label for="subjects">試験科目・範囲（わかる範囲で）</label><textarea id="subjects" placeholder="例：権利関係、宅建業法。わからなければ空欄でOK"></textarea></div></details><details><summary>使っている教材・進み具合</summary><div class="field"><label for="books">テキスト・参考書</label><textarea id="books" placeholder="書名、出版社、版など。まだ持っていない場合は「なし」"></textarea></div><div class="field"><label for="workbooks">問題集・過去問</label><textarea id="workbooks" placeholder="書名、何年分あるか、進み具合など"></textarea></div><div class="field"><label for="other">動画・通信講座・アプリなど</label><textarea id="other" placeholder="利用中のサービスや講座"></textarea></div><div class="field"><label for="progress">教材の進み具合</label><textarea id="progress" placeholder="例：テキスト全10章のうち3章まで。問題集は未着手"></textarea></div></details>
 <button class="main">次へ　→</button><aside>次は勉強に使える時間を設定します</aside></section>
@@ -80,20 +98,40 @@ dialog::backdrop{background:#12254066}
 <script>
 const form=document.getElementById('planner'),out=document.getElementById('output'),box=document.getElementById('prompt'),msg=document.getElementById('message');const v=id=>document.getElementById(id).value.trim()||'未入力・未定';
 
-function generate(){const chosen=[...document.querySelectorAll('[name="support"]:checked')].map(x=>'・'+x.value).join('\n')||'・特に指定なし（最適な内容を提案）';box.value=`あなたは資格試験対策と学習計画に詳しい、実用的で親身な学習コーチです。以下の情報をもとに、無理なく継続し合格可能性を高める計画を作成してください。\n\n【受験する資格・試験】\n資格・試験名：${v('exam')}\n試験日：${v('date')}\n受験状況：${v('status')}\n試験方式：${v('format')}\n目標：${v('goal')}\n現在の学習状況：${v('level')}\n試験科目・範囲：${v('subjects')}\n\n【使用教材】\nテキスト・参考書：${v('books')}\n問題集・過去問：${v('workbooks')}\n動画・通信講座・アプリ：${v('other')}\n教材の進み具合：${v('progress')}\n\n【勉強に使える時間】\n平日：${v('weekday')}\n休日：${v('holiday')}\n勉強頻度：${v('days')}\n勉強しやすい時間帯：${v('time')}\n勉強できない曜日・忙しい時期：${v('unavailable')}\n\n【得意・苦手と学習スタイル】\n苦手分野：${v('weak')}\n得意分野：${v('strong')}\n取り組みやすい方法：${v('style')}\n希望するペース：${v('pace')}\n\n【希望するサポート】\n${chosen}\n計画の細かさ：${v('detail')}\n教材購入の方針：${v('budget')}\nその他：${v('notes')}\n\n【計画作成時の重要事項】\n1. 最新の試験日程・出題範囲・試験方式・合格基準・制度変更を、検索可能なら主催団体などの公式情報で確認し、確認日と出典を示す。確認できない情報は断定せず「要確認」とする。\n2. 試験日までの期間と実際に確保できる学習時間から現実的な学習量を見積もり、時間が不足する場合は率直に伝えて優先順位を示す。\n3. 試験に合わせて基礎理解、分野別演習、復習・弱点補強、過去問・模試、直前対策などの段階に分ける。\n4. 手持ち教材を優先し、章・単元・ページ数が不明なら勝手に作らず、必要な追加情報を質問する。\n5. インプットだけに偏らず、問題演習、間違い直し、間隔を空けた復習を組み込む。\n6. 曜日ごとの可処分時間に合わせ、週単位または日単位の具体的な計画と予備日・休息日を設ける。\n7. 苦手分野の克服方法、計画が遅れた場合の最低限の学習と再調整ルールを示す。予定を詰め込みすぎない。\n8. 追加教材を勧める場合は必要性・選定基準・無料の代替案も示し、購入を前提にしない。\n9. 追加質問は重要なものに絞り、情報が足りない点を明示したうえで実行可能な初回計画を提示する。\n\n【回答形式】\nA. 現状整理と課題\nB. 試験情報の確認結果（公式情報・確認日・未確認事項）\nC. 合格までの全体スケジュール\nD. 直近2週間の具体的な学習メニュー\nE. 教材の使い方と復習方法\nF. 苦手分野への対策\nG. 遅れた場合の立て直し方\nH. 次回見直し時に確認する項目\n精神論ではなく、今日から実行できる具体的な計画にしてください。`}
+function generate(){const chosen=[...document.querySelectorAll('[name="support"]:checked')].map(x=>'・'+x.value).join('\n')||'・特に指定なし（最適な内容を提案）';box.value=`あなたは資格試験対策と学習計画に詳しい、実用的で親身な学習コーチです。以下の情報をもとに、無理なく継続し合格可能性を高める計画を作成してください。\n\n【受験する資格・試験】\n資格・試験名：${v('exam')}\n試験日：${v('date')}${daysLeft($('date').value)<0?'（過去の日付のため次回の受験日を確認してください）':''}\n受験状況：${v('status')}\n試験方式：${v('format')}\n目標：${v('goal')}\n現在の学習状況：${v('level')}\n試験科目・範囲：${v('subjects')}\n\n【使用教材】\nテキスト・参考書：${v('books')}\n問題集・過去問：${v('workbooks')}\n動画・通信講座・アプリ：${v('other')}\n教材の進み具合：${v('progress')}\n\n【勉強に使える時間】\n平日：${v('weekday')}\n休日：${v('holiday')}\n勉強頻度：${v('days')}\n勉強しやすい時間帯：${v('time')}\n勉強できない曜日・忙しい時期：${v('unavailable')}\n\n【得意・苦手と学習スタイル】\n苦手分野：${v('weak')}\n得意分野：${v('strong')}\n取り組みやすい方法：${v('style')}\n希望するペース：${v('pace')}\n\n【希望するサポート】\n${chosen}\n計画の細かさ：${v('detail')}\n教材購入の方針：${v('budget')}\nその他：${v('notes')}\n\n【計画作成時の重要事項】\n1. 最新の試験日程・出題範囲・試験方式・合格基準・制度変更を、検索可能なら主催団体などの公式情報で確認し、確認日と出典を示す。確認できない情報は断定せず「要確認」とする。\n2. 試験日までの期間と実際に確保できる学習時間から現実的な学習量を見積もり、時間が不足する場合は率直に伝えて優先順位を示す。\n3. 試験に合わせて基礎理解、分野別演習、復習・弱点補強、過去問・模試、直前対策などの段階に分ける。\n4. 手持ち教材を優先し、章・単元・ページ数が不明なら勝手に作らず、必要な追加情報を質問する。\n5. インプットだけに偏らず、問題演習、間違い直し、間隔を空けた復習を組み込む。\n6. 曜日ごとの可処分時間に合わせ、週単位または日単位の具体的な計画と予備日・休息日を設ける。\n7. 苦手分野の克服方法、計画が遅れた場合の最低限の学習と再調整ルールを示す。予定を詰め込みすぎない。\n8. 追加教材を勧める場合は必要性・選定基準・無料の代替案も示し、購入を前提にしない。\n9. 追加質問は重要なものに絞り、情報が足りない点を明示したうえで実行可能な初回計画を提示する。\n\n【回答形式】\nA. 現状整理と課題\nB. 試験情報の確認結果（公式情報・確認日・未確認事項）\nC. 合格までの全体スケジュール\nD. 直近2週間の具体的な学習メニュー\nE. 教材の使い方と復習方法\nF. 苦手分野への対策\nG. 遅れた場合の立て直し方\nH. 次回見直し時に確認する項目\n精神論ではなく、今日から実行できる具体的な計画にしてください。`}
 const $=id=>document.getElementById(id),pages=[...document.querySelectorAll('section')],heading=document.querySelector('.hero h2')
 let step=0
+const stages=[...document.querySelectorAll('nav button')]
+$('about').onclick=$('meet').onclick=()=>$('profile').showModal()
+function ready(){
+ if($('exam').value.trim())return true
+ show(0)
+ $('exam').setCustomValidity('資格・試験名を入力してください')
+ $('exam').reportValidity()
+ return false
+}
+stages.forEach((button,n)=>button.onclick=()=>{
+ if(n===step || (n>0&&!ready()))return
+ if(n===2){update();generate()}
+ show(n)
+})
+function daysLeft(value,today=new Date()){
+ if(!value)return null
+ const start=Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())
+ return (Date.parse(value+'T00:00:00Z')-start)/86400000
+}
 function show(n){
  step=n
  pages.forEach((p,i)=>p.hidden=i!==n)
  $('count').textContent=(n+1)+' / 3'
  document.querySelector('.progress i').style.width=(n+1)*100/3+'%'
  document.querySelector('.hero').style.backgroundPosition='center '+n*50+'%'
- heading.innerHTML=['何の試験を<br>受けますか？','勉強時間は<br>どのくらい？','相談文が<br>できました'][n]
+ stages.forEach((button,i)=>button.setAttribute('aria-current',i===n?'step':'false'))
+ heading.textContent=['どの試験に挑戦する？','勉強に使える時間を教えてね。','相談文ができたよ。AIに貼り付けよう！'][n]
  if(n===2){box.scrollTop=0;msg.textContent='コピーして、AIに貼り付けてください。'}
  heading.focus({preventScroll:true});window.scrollTo(0,0)
 }
-$('help').onclick=()=>document.querySelector('dialog').showModal()
+$('help').onclick=()=>$('helpDialog').showModal()
 const tabs=['初めて','再受験','検討中','時期未定'].map((t,i)=>{
  const b=document.createElement('button');b.type='button';b.textContent=t
  b.onclick=()=>{$('status').selectedIndex=i;update()}
@@ -115,6 +153,9 @@ const times=['weekday','holiday'].map((k,i)=>{
 })
 const controls=[...form.querySelectorAll('input,textarea,select')],key='shikaku-planner-draft-v1'
 function render(){
+ const left=daysLeft($('date').value)
+ $('remaining').textContent=left===null?'':left<0?'過去の日付です。試験日を確認してください。':left===0?'今日は試験日だね。':'試験まであと'+left+'日'
+ $('remaining').classList.toggle('warn',left<0)
  document.getElementById("date").parentElement.classList.toggle("empty",!document.getElementById("date").value)
  tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===$('status').selectedIndex))
  let [a,b]=times.map(el=>{
@@ -140,8 +181,9 @@ form.oninput=()=>{$('exam').setCustomValidity('');update()}
 form.onchange=update
 form.onsubmit=e=>{
  e.preventDefault()
- if(!$('exam').value.trim()){$('exam').setCustomValidity('資格・試験名を入力してください');$('exam').reportValidity();return}
+ if(!ready())return
  update()
+ if(step===2)return
  if(step===1)generate()
  show(step+1)
 }
