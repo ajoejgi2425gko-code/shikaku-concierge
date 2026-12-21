@@ -1,16 +1,168 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2457a7"><meta name="description" content="資格試験の合格に向けた学習計画をAIと一緒に作る無料コンシェルジュ"><link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg"><title>資格試験コンシェルジュ｜ことパパのAIコンシェルジュ</title><style>
-:root{--b:#2457a7;--ink:#24334b;--muted:#68778d;--line:#dce5f1;--bg:#f3f7fc}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;line-height:1.65}header{background:linear-gradient(120deg,#1f4d96,#3c83d4);color:white;padding:22px 18px 26px}.wrap{max-width:900px;margin:auto}.brand{font-size:13px;opacity:.9;font-weight:700}h1{font-size:clamp(25px,5vw,36px);line-height:1.25;margin:9px 0}.lead{margin:8px 0 0;color:#edf5ff}main{padding:20px 14px 60px}.intro,.section,.output{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 3px 12px #183b6808}.intro{margin-top:-4px}.intro strong{color:var(--b)}h2{font-size:19px;margin:0 0 14px;color:#214d8c;display:flex;align-items:center;gap:8px}h2 span{display:inline-grid;place-items:center;background:#eaf2ff;color:var(--b);width:29px;height:29px;border-radius:9px;font-size:14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{min-width:0}.full{grid-column:1/-1}label{display:block;font-size:14px;font-weight:700;margin:0 0 5px}input,select,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid #cbd7e6;border-radius:10px;padding:10px 11px;min-height:44px}textarea{min-height:88px;resize:vertical}input:focus,select:focus,textarea:focus{outline:3px solid #cfe2ff;border-color:#3479d3}.hint,.notice{font-size:12px;color:var(--muted);margin-top:4px}.checks{display:flex;flex-wrap:wrap;gap:8px}.check{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px;background:#fbfdff}.check input{width:17px;min-height:17px;height:17px;margin:0;accent-color:var(--b)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.btn{border:0;border-radius:12px;padding:13px 18px;font:inherit;font-weight:800;cursor:pointer}.primary{background:var(--b);color:white;flex:1;min-width:200px}.secondary{background:#e8eff8;color:#214d8c}.output{display:none;border:2px solid #b9d2f2}.output textarea{min-height:320px;background:#fbfdff;font-size:13px;line-height:1.6}footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}@media(max-width:620px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.section{padding:15px}.actions .btn{width:100%}}
-</style></head><body><header><div class="wrap"><div class="brand">ことパパのAIコンシェルジュ</div><h1>資格試験コンシェルジュ</h1><p class="lead">今の状況と使える時間に合わせて、合格までの学習計画をAIと一緒に作ろう。</p><p style="margin:13px 0 0;font-size:14px;line-height:1.7"><a href="https://syumiwa.com/%e8%b3%87%e6%a0%bc%e8%a9%a6%e9%a8%93%e3%82%b3%e3%83%b3%e3%82%b7%e3%82%a7%e3%83%ab%e3%82%b8%e3%83%a5%e3%81%ae%e4%bd%bf%e3%81%84%e6%96%b9%ef%bd%9c%e7%84%a1%e6%96%99%e3%81%a7ai%e5%ad%a6%e7%bf%92%e8%a8%88/" target="_blank" rel="noopener noreferrer" style="color:#fff;font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px">📖 使い方・実践例をブログで見る ↗</a></p></div></header><main class="wrap"><div class="intro"><strong>使い方はかんたん！</strong><br>フォームに答えて「AIへの相談文を作成」を押すだけ。できあがった文章をChatGPTなどに貼り付けて、あなたに合った勉強計画を相談できます。</div>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#172e50"><meta name="description" content="資格試験の合格に向けた学習計画をAIと一緒に作る無料コンシェルジュ"><link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg"><title>資格試験コンシェルジュ｜ことパパのAIコンシェルジュ</title><style>*{box-sizing:border-box}
+:root{--navy:#162d50;--line:#acb7c6;color:var(--navy);font:16px/1.55 system-ui,"Noto Sans CJK JP",sans-serif;background:#f3f2ef}
+body{margin:0}
+main{max-width:504px;margin:auto;background:white;padding:22px clamp(19px,5vw,34px) 16px;box-shadow:0 8px 36px #172e5010}
+header,.progress,#tabs,.stepper,.ai{display:flex;align-items:center}
+header{gap:10px}
+h1,h2{margin:0;font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif}
+h1{font-size:clamp(15px,4.6vw,21px);letter-spacing:.02em}
+button,input,textarea,select{font:inherit;color:inherit;background:white;border:1px solid #8794a9;border-radius:10px;min-height:46px;padding:9px 12px;width:100%;min-width:0}
+button,select,summary{cursor:pointer}
+button{font-weight:600;touch-action:manipulation}
+button:active{filter:brightness(.9)}
+#help{margin-left:auto;border:1.8px solid;width:27px;min-height:27px;padding:0;border-radius:50%;line-height:1}
+.progress{gap:14px;margin:18px 0 25px;font-size:14px}
+.progress div,.progress i{height:9px;border-radius:20px;background:#e8e9eb;display:block}
+.progress div{flex:1}
+.progress i{background:#445777;transition:width .3s}
+.hero{background:url(guide.png) no-repeat;background-size:100% auto;aspect-ratio:3;margin:0 -5% 12px}
+.hero h2{padding-left:5%;font-size:clamp(23px,7vw,34px);line-height:1.32;outline:none;letter-spacing:.03em;transform:translateY(-8px)}
+label{display:block;font-weight:650;margin:14px 0 6px}
+small{font-size:12px;background:#f5efe5;padding:2px 9px;border-radius:12px;margin-left:6px}
+#tabs,.stepper{border:1px solid #8794a9;border-radius:10px;overflow:hidden}
+#tabs button,.stepper>*{border:none;padding:0;border-radius:0}
+#tabs button{font-size:clamp(12px,3.65vw,16px)}
+#tabs button+button{border-left:1px solid #dee2ea}
+[aria-pressed=true],.main{background:var(--navy);color:white}
+details{border-bottom:1px solid #e4e7ee}
+details:first-of-type{margin-top:12px}
+summary{padding:12px 0;font-size:14px;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'＋';float:right}
+details[open] summary:after{content:'−'}
+details[open]{padding-bottom:14px}
+textarea{min-height:85px;resize:vertical}
+.check{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:500}
+.check input{width:20px;min-height:20px;accent-color:var(--navy)}
+.main{font-size:19px;min-height:55px;margin:20px 0 6px;border:none;border-radius:13px}
+aside,footer{text-align:center;font-size:13px}
+footer{margin-top:26px;color:#58677b;border-top:1px solid #eee;padding-top:12px;font-size:12px}
+.link,a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+.link{border:none;background:transparent}
+footer .link{width:auto;margin-right:12px}
+.stepper button{width:62px;font-size:24px}
+.stepper select{text-align:center;text-align-last:center;font-size:17px;font-weight:bold}
+.stepper button:disabled{opacity:.3}
+#total{background:#eef3e9;text-align:center;border-radius:13px;margin-top:16px;padding:10px;font-size:13px}
+strong{font-size:20px}
+.paper{background:#fffbf3;padding:1px 16px 0;border:1px solid #ebdabb;border-radius:14px;margin-bottom:18px}
+#prompt{border:none;border-top:1px solid #eadac2;background:transparent;border-radius:0;height:clamp(175px,27vh,345px);padding:8px 0}
+.ai{gap:6px;margin-top:12px;flex-wrap:wrap}
+.ai button{font-size:13px;padding:6px;flex:1 0 auto;width:auto}
+dialog{max-width:min(92%,410px);border:0;color:inherit;border-radius:20px;padding:26px}
+dialog h2{margin-bottom:15px}
+dialog::backdrop{background:#12254066}
+:focus-visible:not(h2){outline:3px solid #b58c43;outline-offset:-3px}
+@media(min-width:550px){main{margin:26px auto;border-radius:26px}}
+@media(prefers-reduced-motion:no-preference){section:not([hidden]){animation:enter .25s ease-out}@keyframes enter{from{opacity:.2;transform:translateY(6px)}}}
+.date{position:relative}
+.date span{display:none;pointer-events:none;position:absolute;left:12px;top:11px;background:white}
+.date.empty:not(:focus-within) span{display:block}
+.date.empty:not(:focus-within) input{color:transparent}
+</style></head><body><main>
+<header><svg width="33" height="30" viewBox="0 0 36 30" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="M18 8Q12 2 2 5V25Q11 22 18 28Q25 22 34 25V5Q24 2 18 8V28"/></svg><h1>資格試験コンシェルジュ</h1><button id="help" aria-label="使い方">?</button></header>
+<dialog><h2>使い方</h2>試験名と勉強時間を入力すると、学習計画を相談するための文章ができます。コピーして、お好きなAIに貼り付けてください。<p>入力内容はこのブラウザに自動保存します。共有端末では使用後にリセットしてください。AIには自動送信しません。</p><a href="https://syumiwa.com/%e8%b3%87%e6%a0%bc%e8%a9%a6%e9%a8%93%e3%82%b3%e3%83%b3%e3%82%b7%e3%82%a7%e3%83%ab%e3%82%b8%e3%83%a5%e3%81%ae%e4%bd%bf%e3%81%84%e6%96%b9%ef%bd%9c%e7%84%a1%e6%96%99%e3%81%a7ai%e5%ad%a6%e7%bf%92%e8%a8%88/" target="_blank" rel="noopener">ブログで実践例を見る ↗</a><button class="main" onclick="this.closest('dialog').close()">閉じる</button></dialog>
+<div class="progress"><div><i></i></div><b id="count">1 / 3</b></div>
+<div class="hero"><h2 tabindex="-1"></h2></div>
 <form id="planner">
-<section class="section"><h2><span>1</span>受験する資格・試験について</h2><div class="grid"><div class="field"><label for="exam">資格・試験名 *</label><input id="exam" placeholder="例：宅地建物取引士、簿記2級" required></div><div class="field"><label for="date">試験日</label><input id="date" type="date"><div class="hint">まだ決まっていない場合は空欄でOK</div></div><div class="field"><label for="status">受験状況</label><select id="status"><option>初めて受験する</option><option>再受験する</option><option>受験するか検討中</option><option>試験日・受験時期は未定</option></select></div><div class="field"><label for="format">試験方式</label><select id="format"><option>わからない・確認してほしい</option><option>会場で筆記試験</option><option>CBT・パソコン受験</option><option>オンライン試験</option><option>実技・面接などを含む</option><option>その他・複合形式</option></select></div><div class="field"><label for="goal">目標</label><select id="goal"><option>まずは合格したい</option><option>余裕を持って合格したい</option><option>高得点・上位を目指したい</option><option>基礎をしっかり身につけたい</option></select></div><div class="field"><label for="level">現在の学習状況</label><select id="level"><option>これから勉強を始める</option><option>少し勉強を始めた</option><option>一通り学習した</option><option>問題演習・過去問に取り組んでいる</option><option>以前受験したことがある</option></select></div><div class="field full"><label for="subjects">試験科目・範囲（わかる範囲で）</label><textarea id="subjects" placeholder="例：権利関係、宅建業法。わからなければ空欄でOK"></textarea></div></div></section>
-<section class="section"><h2><span>2</span>使っている教材</h2><div class="grid"><div class="field"><label for="books">テキスト・参考書</label><textarea id="books" placeholder="書名、出版社、版など。まだ持っていない場合は「なし」"></textarea></div><div class="field"><label for="workbooks">問題集・過去問</label><textarea id="workbooks" placeholder="書名、何年分あるか、進み具合など"></textarea></div><div class="field"><label for="other">動画・通信講座・アプリなど</label><textarea id="other" placeholder="利用中のサービスや講座"></textarea></div><div class="field"><label for="progress">教材の進み具合</label><textarea id="progress" placeholder="例：テキスト全10章のうち3章まで。問題集は未着手"></textarea></div></div></section>
-<section class="section"><h2><span>3</span>勉強に使える時間</h2><div class="grid"><div class="field"><label for="weekday">平日に勉強できる時間（1日）</label><select id="weekday"><option>30分未満</option><option>30分〜1時間</option><option>1〜2時間</option><option>2〜3時間</option><option>3時間以上</option><option>日によって大きく違う</option></select></div><div class="field"><label for="holiday">休日に勉強できる時間（1日）</label><select id="holiday"><option>30分未満</option><option>30分〜1時間</option><option>1〜2時間</option><option>2〜3時間</option><option>3〜5時間</option><option>5時間以上</option><option>休日もあまり時間が取れない</option></select></div><div class="field"><label for="days">勉強する頻度</label><select id="days"><option>毎日少しずつ</option><option>週5〜6日</option><option>週3〜4日</option><option>週1〜2日</option><option>予定に合わせて不定期</option></select></div><div class="field"><label for="time">勉強しやすい時間帯</label><select id="time"><option>朝</option><option>通勤・通学中やすきま時間</option><option>昼休み</option><option>夕方</option><option>夜</option><option>時間帯は決まっていない</option></select></div><div class="field full"><label for="unavailable">勉強できない曜日・日程、忙しい時期</label><input id="unavailable" placeholder="例：水曜日は不可、月末は仕事が忙しい"></div></div></section>
-<section class="section"><h2><span>4</span>得意・苦手と学習スタイル</h2><div class="grid"><div class="field"><label for="weak">苦手な科目・分野</label><textarea id="weak" placeholder="例：計算問題、法律用語の暗記"></textarea></div><div class="field"><label for="strong">得意な科目・分野</label><textarea id="strong" placeholder="例：数字を使う問題は得意"></textarea></div><div class="field"><label for="style">取り組みやすい勉強方法</label><select id="style"><option>テキストを読んで理解する</option><option>問題を解きながら覚える</option><option>動画・音声で学ぶ</option><option>図解・まとめノートを作る</option><option>暗記カード・アプリを使う</option><option>いろいろ組み合わせたい</option><option>自分に合う方法を提案してほしい</option></select></div><div class="field"><label for="pace">計画のペース</label><select id="pace"><option>無理なく継続できるゆったり型</option><option>標準的なペース</option><option>少し負荷をかけて短期集中</option><option>試験日から逆算して最適化してほしい</option></select></div></div></section>
-<section class="section"><h2><span>5</span>作ってほしい学習サポート</h2><div class="checks"><label class="check"><input type="checkbox" name="support" value="試験日から逆算した全体計画" checked>全体の学習計画</label><label class="check"><input type="checkbox" name="support" value="週単位・日単位の具体的な勉強メニュー" checked>週・日ごとの勉強メニュー</label><label class="check"><input type="checkbox" name="support" value="教材の章・ページ単位の割り振り">教材の割り振り</label><label class="check"><input type="checkbox" name="support" value="苦手分野の克服方法">苦手分野の克服</label><label class="check"><input type="checkbox" name="support" value="復習・記憶定着のスケジュール">復習スケジュール</label><label class="check"><input type="checkbox" name="support" value="過去問・模試の活用計画">過去問・模試対策</label><label class="check"><input type="checkbox" name="support" value="計画が遅れた場合の立て直し方">遅れた場合の立て直し</label><label class="check"><input type="checkbox" name="support" value="試験直前期の過ごし方">直前期の対策</label><label class="check"><input type="checkbox" name="support" value="勉強を習慣化する工夫">習慣化の工夫</label></div><div class="grid" style="margin-top:14px"><div class="field"><label for="detail">計画の細かさ</label><select id="detail"><option>まずは月・週単位で大まかに</option><option>週単位で具体的に</option><option>毎日の勉強内容まで細かく</option><option>最初は全体計画、その後に週ごとに調整</option></select></div><div class="field"><label for="budget">教材購入の予算・方針</label><select id="budget"><option>できるだけ今ある教材で進めたい</option><option>必要なら追加購入してもよい</option><option>追加費用を抑えたい</option><option>予算を決めていない</option></select></div><div class="field full"><label for="notes">その他、AIに伝えたいこと</label><textarea id="notes" placeholder="仕事・家事・育児との両立、モチベーションの悩み、過去の得点など自由に入力してください"></textarea></div></div></section>
-<div class="actions"><button class="btn primary" type="submit">AIへの相談文を作成する</button><button class="btn secondary" type="reset">入力内容をリセット</button></div></form>
-<section class="output" id="output" aria-live="polite"><h2>相談文ができました！</h2><p>下の文章をコピーして、ChatGPTなどのAIに貼り付けてください。</p><textarea id="prompt" readonly></textarea><div class="actions"><button class="btn primary" type="button" id="copy">相談文をコピー</button><button class="btn secondary" type="button" id="share">共有する</button></div><div class="ai-panel" style="border-top:1px solid var(--line);padding-top:15px;margin-top:10px"><p style="font-weight:800;margin:0 0 6px">AIを選んで学習計画を相談</p><p class="hint" style="margin:0 0 10px">相談文をコピーしてAIを開きます。開いた画面で貼り付けてください。</p><div class="actions" style="margin:0"><button type="button" class="btn secondary ai-open" data-url="https://chatgpt.com/">ChatGPTを開く</button><button type="button" class="btn secondary ai-open" data-url="https://gemini.google.com/app">Geminiを開く</button><button type="button" class="btn secondary ai-open" data-url="https://copilot.microsoft.com/">Copilotを開く</button></div></div><p class="notice" id="message">入力内容はこの端末の画面内で相談文に変換されます。AIへの自動送信は行いません。</p></section><footer>ことパパのAIコンシェルジュ<br>学習計画は状況に合わせて見直しながら活用してください。</footer></main>
+<section><div class="field"><label for="exam">資格・試験名 *</label><input id="exam" placeholder="例：宅地建物取引士、簿記2級" required></div><div class="field"><label for="date">試験日 <small>任意</small></label><div class="date"><input id="date" type="date"><span>日付を選ぶ</span></div></div>
+<div hidden><div class="field"><label for="status">受験状況</label><select id="status"><option>初めて受験する</option><option>再受験する</option><option>受験するか検討中</option><option>試験日・受験時期は未定</option></select></div></div><label>受験状況</label><div id="tabs" role="group" aria-label="受験状況"></div>
+<details><summary>試験方式・目標・学習状況</summary><div class="field"><label for="format">試験方式</label><select id="format"><option>わからない・確認してほしい</option><option>会場で筆記試験</option><option>CBT・パソコン受験</option><option>オンライン試験</option><option>実技・面接などを含む</option><option>その他・複合形式</option></select></div><div class="field"><label for="goal">目標</label><select id="goal"><option>まずは合格したい</option><option>余裕を持って合格したい</option><option>高得点・上位を目指したい</option><option>基礎をしっかり身につけたい</option></select></div><div class="field"><label for="level">現在の学習状況</label><select id="level"><option>これから勉強を始める</option><option>少し勉強を始めた</option><option>一通り学習した</option><option>問題演習・過去問に取り組んでいる</option><option>以前受験したことがある</option></select></div><div class="field full"><label for="subjects">試験科目・範囲（わかる範囲で）</label><textarea id="subjects" placeholder="例：権利関係、宅建業法。わからなければ空欄でOK"></textarea></div></details><details><summary>使っている教材・進み具合</summary><div class="field"><label for="books">テキスト・参考書</label><textarea id="books" placeholder="書名、出版社、版など。まだ持っていない場合は「なし」"></textarea></div><div class="field"><label for="workbooks">問題集・過去問</label><textarea id="workbooks" placeholder="書名、何年分あるか、進み具合など"></textarea></div><div class="field"><label for="other">動画・通信講座・アプリなど</label><textarea id="other" placeholder="利用中のサービスや講座"></textarea></div><div class="field"><label for="progress">教材の進み具合</label><textarea id="progress" placeholder="例：テキスト全10章のうち3章まで。問題集は未着手"></textarea></div></details>
+<button class="main">次へ　→</button><aside>次は勉強に使える時間を設定します</aside></section>
+<section hidden><div class="field"><label for="weekday">平日・1日あたり</label><select id="weekday"><option>30分未満</option><option>30分〜1時間</option><option>1〜2時間</option><option>2〜3時間</option><option>3時間以上</option><option>日によって大きく違う</option></select></div><div class="field"><label for="holiday">休日・1日あたり</label><select id="holiday"><option>30分未満</option><option>30分〜1時間</option><option>1〜2時間</option><option>2〜3時間</option><option>3〜5時間</option><option>5時間以上</option><option>休日もあまり時間が取れない</option></select></div>
+<div id="total" aria-live="polite"></div><details><summary>勉強の頻度・時間帯・忙しい日</summary><div class="field"><label for="days">勉強する頻度</label><select id="days"><option>毎日少しずつ</option><option>週5〜6日</option><option>週3〜4日</option><option>週1〜2日</option><option>予定に合わせて不定期</option></select></div><div class="field"><label for="time">勉強しやすい時間帯</label><select id="time"><option>朝</option><option>通勤・通学中やすきま時間</option><option>昼休み</option><option>夕方</option><option>夜</option><option>時間帯は決まっていない</option></select></div><div class="field full"><label for="unavailable">勉強できない曜日・日程、忙しい時期</label><input id="unavailable" placeholder="例：水曜日は不可、月末は仕事が忙しい"></div></details><details><summary>得意・苦手と学習スタイル</summary><div class="field"><label for="weak">苦手な科目・分野</label><textarea id="weak" placeholder="例：計算問題、法律用語の暗記"></textarea></div><div class="field"><label for="strong">得意な科目・分野</label><textarea id="strong" placeholder="例：数字を使う問題は得意"></textarea></div><div class="field"><label for="style">取り組みやすい勉強方法</label><select id="style"><option>テキストを読んで理解する</option><option>問題を解きながら覚える</option><option>動画・音声で学ぶ</option><option>図解・まとめノートを作る</option><option>暗記カード・アプリを使う</option><option>いろいろ組み合わせたい</option><option>自分に合う方法を提案してほしい</option></select></div><div class="field"><label for="pace">計画のペース</label><select id="pace"><option>無理なく継続できるゆったり型</option><option>標準的なペース</option><option>少し負荷をかけて短期集中</option><option>試験日から逆算して最適化してほしい</option></select></div></details>
+<details><summary>希望するサポート・予算・その他</summary><div class="checks"><label class="check"><input type="checkbox" name="support" value="試験日から逆算した全体計画" checked>全体の学習計画</label><label class="check"><input type="checkbox" name="support" value="週単位・日単位の具体的な勉強メニュー" checked>週・日ごとの勉強メニュー</label><label class="check"><input type="checkbox" name="support" value="教材の章・ページ単位の割り振り">教材の割り振り</label><label class="check"><input type="checkbox" name="support" value="苦手分野の克服方法">苦手分野の克服</label><label class="check"><input type="checkbox" name="support" value="復習・記憶定着のスケジュール">復習スケジュール</label><label class="check"><input type="checkbox" name="support" value="過去問・模試の活用計画">過去問・模試対策</label><label class="check"><input type="checkbox" name="support" value="計画が遅れた場合の立て直し方">遅れた場合の立て直し</label><label class="check"><input type="checkbox" name="support" value="試験直前期の過ごし方">直前期の対策</label><label class="check"><input type="checkbox" name="support" value="勉強を習慣化する工夫">習慣化の工夫</label></div><div class="grid" style="margin-top:14px"><div class="field"><label for="detail">計画の細かさ</label><select id="detail"><option>まずは月・週単位で大まかに</option><option>週単位で具体的に</option><option>毎日の勉強内容まで細かく</option><option>最初は全体計画、その後に週ごとに調整</option></select></div><div class="field"><label for="budget">教材購入の予算・方針</label><select id="budget"><option>できるだけ今ある教材で進めたい</option><option>必要なら追加購入してもよい</option><option>追加費用を抑えたい</option><option>予算を決めていない</option></select></div><div class="field full"><label for="notes">その他、AIに伝えたいこと</label><textarea id="notes" placeholder="仕事・家事・育児との両立、モチベーションの悩み、過去の得点など自由に入力してください"></textarea></div></div></details>
+<button class="main">相談文を作る　→</button><button class="link" type="button" onclick="show(0)">戻る</button></section></form>
+<section hidden id="output"><div class="paper"><label for="prompt">AIへの相談文</label><textarea readonly id="prompt"></textarea><button class="link" onclick="show(0)">条件を編集</button></div>
+<aside id="message" role="status"></aside><button class="main" id="copy">相談文をコピー</button>
+<button class="link" id="share">共有する</button><aside>以下のボタンでもコピーしてAIを開けます</aside><div class="ai"><button type="button" class="btn secondary ai-open" data-url="https://chatgpt.com/">ChatGPTを開く</button><button type="button" class="btn secondary ai-open" data-url="https://gemini.google.com/app">Geminiを開く</button><button type="button" class="btn secondary ai-open" data-url="https://copilot.microsoft.com/">Copilotを開く</button></div></section>
+<footer><div id="saved"></div><button class="link" id="reset">入力内容をリセット</button><a href="https://syumiwa.com/%e8%b3%87%e6%a0%bc%e8%a9%a6%e9%a8%93%e3%82%b3%e3%83%b3%e3%82%b7%e3%82%a7%e3%83%ab%e3%82%b8%e3%83%a5%e3%81%ae%e4%bd%bf%e3%81%84%e6%96%b9%ef%bd%9c%e7%84%a1%e6%96%99%e3%81%a7ai%e5%ad%a6%e7%bf%92%e8%a8%88/" target="_blank" rel="noopener">使い方・実践例 ↗</a><p>ことパパのAIコンシェルジュ</p></footer></main>
 <script>
 const form=document.getElementById('planner'),out=document.getElementById('output'),box=document.getElementById('prompt'),msg=document.getElementById('message');const v=id=>document.getElementById(id).value.trim()||'未入力・未定';
-form.addEventListener('submit',e=>{e.preventDefault();const chosen=[...document.querySelectorAll('[name="support"]:checked')].map(x=>'・'+x.value).join('\n')||'・特に指定なし（最適な内容を提案）';box.value=`あなたは資格試験対策と学習計画に詳しい、実用的で親身な学習コーチです。以下の情報をもとに、無理なく継続し合格可能性を高める計画を作成してください。\n\n【受験する資格・試験】\n資格・試験名：${v('exam')}\n試験日：${v('date')}\n受験状況：${v('status')}\n試験方式：${v('format')}\n目標：${v('goal')}\n現在の学習状況：${v('level')}\n試験科目・範囲：${v('subjects')}\n\n【使用教材】\nテキスト・参考書：${v('books')}\n問題集・過去問：${v('workbooks')}\n動画・通信講座・アプリ：${v('other')}\n教材の進み具合：${v('progress')}\n\n【勉強に使える時間】\n平日：${v('weekday')}\n休日：${v('holiday')}\n勉強頻度：${v('days')}\n勉強しやすい時間帯：${v('time')}\n勉強できない曜日・忙しい時期：${v('unavailable')}\n\n【得意・苦手と学習スタイル】\n苦手分野：${v('weak')}\n得意分野：${v('strong')}\n取り組みやすい方法：${v('style')}\n希望するペース：${v('pace')}\n\n【希望するサポート】\n${chosen}\n計画の細かさ：${v('detail')}\n教材購入の方針：${v('budget')}\nその他：${v('notes')}\n\n【計画作成時の重要事項】\n1. 最新の試験日程・出題範囲・試験方式・合格基準・制度変更を、検索可能なら主催団体などの公式情報で確認し、確認日と出典を示す。確認できない情報は断定せず「要確認」とする。\n2. 試験日までの期間と実際に確保できる学習時間から現実的な学習量を見積もり、時間が不足する場合は率直に伝えて優先順位を示す。\n3. 試験に合わせて基礎理解、分野別演習、復習・弱点補強、過去問・模試、直前対策などの段階に分ける。\n4. 手持ち教材を優先し、章・単元・ページ数が不明なら勝手に作らず、必要な追加情報を質問する。\n5. インプットだけに偏らず、問題演習、間違い直し、間隔を空けた復習を組み込む。\n6. 曜日ごとの可処分時間に合わせ、週単位または日単位の具体的な計画と予備日・休息日を設ける。\n7. 苦手分野の克服方法、計画が遅れた場合の最低限の学習と再調整ルールを示す。予定を詰め込みすぎない。\n8. 追加教材を勧める場合は必要性・選定基準・無料の代替案も示し、購入を前提にしない。\n9. 追加質問は重要なものに絞り、情報が足りない点を明示したうえで実行可能な初回計画を提示する。\n\n【回答形式】\nA. 現状整理と課題\nB. 試験情報の確認結果（公式情報・確認日・未確認事項）\nC. 合格までの全体スケジュール\nD. 直近2週間の具体的な学習メニュー\nE. 教材の使い方と復習方法\nF. 苦手分野への対策\nG. 遅れた場合の立て直し方\nH. 次回見直し時に確認する項目\n精神論ではなく、今日から実行できる具体的な計画にしてください。`;out.style.display='block';out.scrollIntoView({behavior:'smooth',block:'start'});msg.textContent='相談文を作成しました。コピーしてお使いください。'});
-document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(box.value);msg.textContent='コピーしました。AIのチャット画面に貼り付けてください。'}catch(e){box.select();document.execCommand('copy');msg.textContent='コピー操作を行いました。'}});document.querySelectorAll('.ai-open').forEach(btn=>btn.addEventListener('click',()=>{const url=btn.dataset.url;const newTab=window.open(url,'_blank','noopener,noreferrer');const copy=async()=>{try{await navigator.clipboard.writeText(box.value);msg.textContent='相談文をコピーしました。開いたAIに貼り付けてください。';}catch(e){box.focus();box.select();try{document.execCommand('copy');msg.textContent='相談文をコピーしました。開いたAIに貼り付けてください。';}catch(err){msg.textContent='コピーできない場合は相談文を選択して手動でコピーしてください。';}}};copy();if(!newTab){msg.textContent='AIの画面が開かない場合は、ブラウザのポップアップ設定をご確認ください。相談文はコピーを試みています。';}}));document.getElementById('share').addEventListener('click',async()=>{if(navigator.share){try{await navigator.share({title:'資格試験コンシェルジュの相談文',text:box.value})}catch(e){}}else{try{await navigator.clipboard.writeText(box.value);msg.textContent='共有機能が使えないため、相談文をコピーしました。'}catch(e){msg.textContent='相談文をコピーして共有先に貼り付けてください。'}}});form.addEventListener('reset',()=>out.style.display='none');if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script></body></html>
+
+function generate(){const chosen=[...document.querySelectorAll('[name="support"]:checked')].map(x=>'・'+x.value).join('\n')||'・特に指定なし（最適な内容を提案）';box.value=`あなたは資格試験対策と学習計画に詳しい、実用的で親身な学習コーチです。以下の情報をもとに、無理なく継続し合格可能性を高める計画を作成してください。\n\n【受験する資格・試験】\n資格・試験名：${v('exam')}\n試験日：${v('date')}\n受験状況：${v('status')}\n試験方式：${v('format')}\n目標：${v('goal')}\n現在の学習状況：${v('level')}\n試験科目・範囲：${v('subjects')}\n\n【使用教材】\nテキスト・参考書：${v('books')}\n問題集・過去問：${v('workbooks')}\n動画・通信講座・アプリ：${v('other')}\n教材の進み具合：${v('progress')}\n\n【勉強に使える時間】\n平日：${v('weekday')}\n休日：${v('holiday')}\n勉強頻度：${v('days')}\n勉強しやすい時間帯：${v('time')}\n勉強できない曜日・忙しい時期：${v('unavailable')}\n\n【得意・苦手と学習スタイル】\n苦手分野：${v('weak')}\n得意分野：${v('strong')}\n取り組みやすい方法：${v('style')}\n希望するペース：${v('pace')}\n\n【希望するサポート】\n${chosen}\n計画の細かさ：${v('detail')}\n教材購入の方針：${v('budget')}\nその他：${v('notes')}\n\n【計画作成時の重要事項】\n1. 最新の試験日程・出題範囲・試験方式・合格基準・制度変更を、検索可能なら主催団体などの公式情報で確認し、確認日と出典を示す。確認できない情報は断定せず「要確認」とする。\n2. 試験日までの期間と実際に確保できる学習時間から現実的な学習量を見積もり、時間が不足する場合は率直に伝えて優先順位を示す。\n3. 試験に合わせて基礎理解、分野別演習、復習・弱点補強、過去問・模試、直前対策などの段階に分ける。\n4. 手持ち教材を優先し、章・単元・ページ数が不明なら勝手に作らず、必要な追加情報を質問する。\n5. インプットだけに偏らず、問題演習、間違い直し、間隔を空けた復習を組み込む。\n6. 曜日ごとの可処分時間に合わせ、週単位または日単位の具体的な計画と予備日・休息日を設ける。\n7. 苦手分野の克服方法、計画が遅れた場合の最低限の学習と再調整ルールを示す。予定を詰め込みすぎない。\n8. 追加教材を勧める場合は必要性・選定基準・無料の代替案も示し、購入を前提にしない。\n9. 追加質問は重要なものに絞り、情報が足りない点を明示したうえで実行可能な初回計画を提示する。\n\n【回答形式】\nA. 現状整理と課題\nB. 試験情報の確認結果（公式情報・確認日・未確認事項）\nC. 合格までの全体スケジュール\nD. 直近2週間の具体的な学習メニュー\nE. 教材の使い方と復習方法\nF. 苦手分野への対策\nG. 遅れた場合の立て直し方\nH. 次回見直し時に確認する項目\n精神論ではなく、今日から実行できる具体的な計画にしてください。`}
+const $=id=>document.getElementById(id),pages=[...document.querySelectorAll('section')],heading=document.querySelector('.hero h2')
+let step=0
+function show(n){
+ step=n
+ pages.forEach((p,i)=>p.hidden=i!==n)
+ $('count').textContent=(n+1)+' / 3'
+ document.querySelector('.progress i').style.width=(n+1)*100/3+'%'
+ document.querySelector('.hero').style.backgroundPosition='center '+n*50+'%'
+ heading.innerHTML=['何の試験を<br>受けますか？','勉強時間は<br>どのくらい？','相談文が<br>できました'][n]
+ if(n===2){box.scrollTop=0;msg.textContent='コピーして、AIに貼り付けてください。'}
+ heading.focus({preventScroll:true});window.scrollTo(0,0)
+}
+$('help').onclick=()=>document.querySelector('dialog').showModal()
+const tabs=['初めて','再受験','検討中','時期未定'].map((t,i)=>{
+ const b=document.createElement('button');b.type='button';b.textContent=t
+ b.onclick=()=>{$('status').selectedIndex=i;update()}
+ $('tabs').append(b);return b
+})
+const duration=m=>m===0?'0分':(m>=60?Math.floor(m/60)+'時間':'')+(m%60?'30分':'')
+const times=['weekday','holiday'].map((k,i)=>{
+ const el=$(k),wrap=document.createElement('div');wrap.className='stepper';el.before(wrap)
+ const group=document.createElement('optgroup');group.label='30分刻みで指定'
+ for(let j=0;j<=48;j++)group.append(new Option(duration(j*30)))
+ el.prepend(group);el.options[i?4:2].defaultSelected=true;el.selectedIndex=i?4:2
+ for(const d of [-1,1]){
+ const b=document.createElement('button');b.type='button';b.textContent=d<0?'−':'＋'
+ b.setAttribute('aria-label',(i?'休日':'平日')+(d<0?'を30分減らす':'を30分増やす'))
+ b.onclick=()=>{el.selectedIndex=Math.max(0,Math.min(48,el.selectedIndex+d));update()}
+ wrap.append(b);if(d<0)wrap.append(el)
+ }
+ return el
+})
+const controls=[...form.querySelectorAll('input,textarea,select')],key='shikaku-planner-draft-v1'
+function render(){
+ document.getElementById("date").parentElement.classList.toggle("empty",!document.getElementById("date").value)
+ tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===$('status').selectedIndex))
+ let [a,b]=times.map(el=>{
+ const j=el.selectedIndex
+ el.previousElementSibling.disabled=j===0||j>48;el.nextElementSibling.disabled=j>=48
+ return j
+ })
+ $('total').innerHTML=a<=48&&b<=48&&$('days').selectedIndex===0&&!$('unavailable').value.trim()?'<strong>週に'+duration((5*a+2*b)*30)+'</strong><br>平日5日・休日2日で計算':'選んだ条件に合わせて、週間の配分もAIに相談します。'
+}
+function update(){
+ render()
+ try{localStorage.setItem(key,JSON.stringify(controls.map(x=>x.type==='checkbox'?x.checked:x.value)));$('saved').textContent='このブラウザに保存しました'}
+ catch{$('saved').textContent='この環境では自動保存できません'}
+}
+try{
+ const data=JSON.parse(localStorage.getItem(key))
+ if(Array.isArray(data)&&data.length===controls.length){
+ controls.forEach((x,i)=>{if(x.type==='checkbox')x.checked=data[i];else x.value=data[i]})
+ $('saved').textContent='前回の入力内容を復元しました'}
+}catch{}
+render();show(0)
+form.oninput=()=>{$('exam').setCustomValidity('');update()}
+form.onchange=update
+form.onsubmit=e=>{
+ e.preventDefault()
+ if(!$('exam').value.trim()){$('exam').setCustomValidity('資格・試験名を入力してください');$('exam').reportValidity();return}
+ update()
+ if(step===1)generate()
+ show(step+1)
+}
+$('reset').onclick=()=>{
+ if(!confirm('保存した入力内容も含めてリセットしますか？'))return
+ form.reset();$('exam').setCustomValidity('');box.value=''
+ document.querySelectorAll('details').forEach(d=>d.open=false)
+ try{localStorage.removeItem(key);$('saved').textContent='入力内容をリセットしました'}catch{$('saved').textContent='保存データを削除できませんでした'}
+ render();show(0)
+}
+async function copyText(){
+ let ok=false
+ try{await navigator.clipboard.writeText(box.value);ok=true}catch{
+ box.focus();box.select();try{ok=document.execCommand('copy')}catch{}
+ }
+ msg.textContent=ok?'コピーしました。AIに貼り付けてください。':'相談文を選択して手動でコピーしてください。'
+}
+$('copy').onclick=copyText
+$('share').onclick=async()=>{
+ if(!navigator.share)return copyText()
+ try{await navigator.share({title:'資格試験コンシェルジュの相談文',text:box.value})}catch(e){if(e.name!=='AbortError')copyText()}
+}
+document.querySelectorAll('[data-url]').forEach(b=>b.onclick=()=>{copyText();window.open(b.dataset.url,'_blank','noopener,noreferrer')})
+</script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js')</script></body></html>
