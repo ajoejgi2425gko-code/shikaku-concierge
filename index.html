@@ -207,4 +207,4 @@ $('share').onclick=async()=>{
  try{await navigator.share({title:'資格試験コンシェルジュの相談文',text:box.value})}catch(e){if(e.name!=='AbortError')copyText()}
 }
 document.querySelectorAll('[data-url]').forEach(b=>b.onclick=()=>{copyText();window.open(b.dataset.url,'_blank','noopener,noreferrer')})
-</script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js')</script></body></html>
+</script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js', {updateViaCache: 'none'}).then(reg => reg.update()).catch(()=>{})</script></body></html>
