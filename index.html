@@ -94,7 +94,7 @@ dialog::backdrop{background:#12254066}
 <section hidden id="output"><div class="paper"><label for="prompt">AIへの相談文</label><textarea readonly id="prompt"></textarea><button class="link" onclick="show(0)">条件を編集</button></div>
 <aside id="message" role="status"></aside><button class="main" id="copy">相談文をコピー</button>
 <button class="link" id="share">共有する</button><aside>以下のボタンでもコピーしてAIを開けます</aside><div class="ai"><button type="button" class="btn secondary ai-open" data-url="https://chatgpt.com/">ChatGPTを開く</button><button type="button" class="btn secondary ai-open" data-url="https://gemini.google.com/app">Geminiを開く</button><button type="button" class="btn secondary ai-open" data-url="https://copilot.microsoft.com/">Copilotを開く</button></div></section>
-<div id="answerTools"></div><script defer src="./answers.js"></script><footer><div id="saved"></div><button class="link" id="reset">入力内容をリセット</button><a href="https://syumiwa.com/%e8%b3%87%e6%a0%bc%e8%a9%a6%e9%a8%93%e3%82%b3%e3%83%b3%e3%82%b7%e3%82%a7%e3%83%ab%e3%82%b8%e3%83%a5%e3%81%ae%e4%bd%bf%e3%81%84%e6%96%b9%ef%bd%9c%e7%84%a1%e6%96%99%e3%81%a7ai%e5%ad%a6%e7%bf%92%e8%a8%88/" target="_blank" rel="noopener">使い方・実践例 ↗</a><p>ことパパのAIコンシェルジュ</p></footer></main>
+<footer><div id="saved"></div><button class="link" id="reset">入力内容をリセット</button><a href="https://syumiwa.com/%e8%b3%87%e6%a0%bc%e8%a9%a6%e9%a8%93%e3%82%b3%e3%83%b3%e3%82%b7%e3%82%a7%e3%83%ab%e3%82%b8%e3%83%a5%e3%81%ae%e4%bd%bf%e3%81%84%e6%96%b9%ef%bd%9c%e7%84%a1%e6%96%99%e3%81%a7ai%e5%ad%a6%e7%bf%92%e8%a8%88/" target="_blank" rel="noopener">使い方・実践例 ↗</a><p>ことパパのAIコンシェルジュ</p></footer></main>
 <script>
 const form=document.getElementById('planner'),out=document.getElementById('output'),box=document.getElementById('prompt'),msg=document.getElementById('message');const v=id=>document.getElementById(id).value.trim()||'未入力・未定';
 
@@ -240,4 +240,5 @@ document.querySelectorAll('[data-url]').forEach(b=>b.onclick=()=>{copyText();win
   });
 })();
 </script>
+<div id="answerTools"></div><script defer src="./answers.js"></script>
 </body></html>
