@@ -1,5 +1,5 @@
-const CACHE_NAME = 'shikaku-concierge-v4-study-refresh1-audit1-guide1-full1-read2-safe3';
-const CORE_ASSETS = ['./answers.js', './index.html', './manifest.json', './study.png', './kotora-192.png', './kotora-512.png'];
+const CACHE_NAME = 'shikaku-concierge-v4-study-refresh1-audit1-guide1-full1-read2-safe3-calendar1';
+const CORE_ASSETS = ['./index.html', './manifest.json', './study.png', './kotora-192.png', './kotora-512.png'];
 const scope = self.registration.scope;
 const assets = new Set(CORE_ASSETS.map(path => new URL(path, scope).href));
 
